@@ -1,0 +1,97 @@
+---
+title: Forward Deployed Engineer
+summary: Makes an AI product work inside one customer's real systems.
+read: 2026-12-24
+fit: 70
+verdict: Later
+---
+
+## What it is
+
+A software engineer who works directly with a customer to take a product, today often an AI product, from demo to production inside the customer's own systems, data and workflows.
+
+| Role                            | Main job                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| Forward Deployed Engineer       | Ship production code for one customer at a time, and report back to the product team |
+| [AI Engineer](../ai-engineer/)  | Build the product or tool itself                                                     |
+| Solutions Engineer or Architect | Advise and design; often closer to sales                                             |
+
+## History
+
+Palantir shaped the role. Its engineers of this kind were called "Deltas", and until 2016 it had more of them than software engineers ([The Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers), 2025). With large language models, AI companies started hiring for it; the same article says OpenAI set up its team in 2025.
+
+The sources disagree on what it is now. The article's later update says that in many companies in 2026 the job looks like a solutions architect mixed with a product engineer, and that sending work back into the product is rare.
+
+## Responsibilities
+
+The Outcome School roadmap describes one engagement as: discover, prototype, prove value, harden, deploy.
+
+- Learn the customer's problem and agree what done means.
+- Build a working prototype on their data within days.
+- Prove quality with evaluations and numbers.
+- Make it safe, fast and affordable, then run it in production.
+- Bring what you learned back to the product team.
+
+One concrete task, from the Anthropic post: build an MCP server and agent skills that a customer's team uses in a real workflow.
+
+## Job descriptions
+
+Read on 2026-12-24. Posts close, so a link may stop working.
+
+| Company   | Title                                                                                                             | What it asks for                                                                                          |
+| --------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Anthropic | [Forward Deployed Engineer, Munich](https://job-boards.greenhouse.io/anthropic/jobs/5391016008)                   | 8+ years technical and customer-facing; production LLM work; Python; German and English; 25 to 50% travel |
+| OpenAI    | [Forward Deployed Engineer, Dublin](https://jobs.ashbyhq.com/openai/b40efa93-da3c-4593-bc98-03d203cd0488)         | 5+ years; full-stack Python or JavaScript; scoping to rollout; travel up to 50%                           |
+| Palantir  | [Forward Deployed Software Engineer, London](https://jobs.lever.co/palantir/5168e8fd-fec1-4fea-b7a1-81bdaea65850) | Own projects end to end with the customer; data at scale; 25 to 50% travel                                |
+| Vercel    | [Forward-Deployed Engineer](https://job-boards.greenhouse.io/vercel/jobs/5752684004)                              | 6+ years, 2 customer-facing; expert TypeScript and React; agents or Next.js migrations                    |
+
+**In common:** you write production code yourself, you handle unclear problems, and you talk to both engineers and managers.
+
+**Where they differ:** years asked, how much travel, and the focus: models (Anthropic, OpenAI), data and operations (Palantir), or web platform and agents (Vercel).
+
+## Tools
+
+| Tool or skill area               | What it is for                           | Seen in                   |
+| -------------------------------- | ---------------------------------------- | ------------------------- |
+| Python                           | Building and integrating                 | Anthropic, OpenAI         |
+| TypeScript, JavaScript           | Applications and agents                  | Anthropic, OpenAI, Vercel |
+| Agents, MCP servers              | Connecting models to customer systems    | Anthropic, Vercel         |
+| Evaluation frameworks            | Proving value                            | Anthropic; both roadmaps  |
+| Cloud, containers, observability | Running it in the customer's environment | both roadmaps             |
+
+The "Seen in" column covers only the parts of the posts read, not a count across the market. No topic on this site teaches these yet.
+
+## Skills
+
+**Map** means the name is on the roadmap.sh roadmap. **Guide** means the Outcome School roadmap. A number like 2/4 is how many of the 4 job posts above name it. **Suggested** means neither does: it is our pick. No lessons exist yet.
+
+| Area           | Learn                                                         | From                            |
+| -------------- | ------------------------------------------------------------- | ------------------------------- |
+| Languages      | Python, TypeScript, JavaScript, SQL                           | Map; Python 3/4, TypeScript 3/4 |
+| Frontend       | HTML, CSS, React                                              | Map; React 1/4                  |
+| Frontend       | Next.js                                                       | 1/4                             |
+| Backend        | Node.js, PostgreSQL, GraphQL, NoSQL databases                 | Map                             |
+| Backend        | NestJS                                                        | Suggested                       |
+| Data           | Spark, Airflow, data warehouses                               | Map                             |
+| AI             | RAG, vector databases, agents, MCP                            | Map; MCP 2/4                    |
+| AI             | LangChain, LangGraph, vLLM                                    | Guide                           |
+| Cloud          | AWS, GCP, Azure                                               | Map                             |
+| Running it     | Docker, Kubernetes, Terraform, Git, Linux                     | Map                             |
+| With customers | Discovery, scoping, stakeholder management, technical writing | Map                             |
+| System design  | Data structures and algorithms, system design                 | Map; Guide                      |
+
+## Is it for you
+
+- What draws you to it: variety and customers, or deep work on one system? <span class="answer">Guess: Variety and customers.</span>
+- Which responsibility would you least enjoy: travel, unclear asks, or explaining trade-offs to managers? <span class="answer">Guess: Travel.</span>
+
+**Verdict: {frontmatter.fit}% fit. {frontmatter.verdict}.** Learn the AI Engineer skills first, then add customer discovery. Check how much travel a post asks for. The score is our estimate, not a measurement.
+
+## Resources
+
+All opened on 2026-12-24.
+
+- [Forward Deployed Engineer roadmap, Outcome School](https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap)
+- [Forward Deployed Engineer roadmap, roadmap.sh](https://roadmap.sh/forward-deployed-engineer)
+- [Forward deployed engineers, The Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers)
+- The job posts linked above

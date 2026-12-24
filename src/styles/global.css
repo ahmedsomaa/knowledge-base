@@ -66,6 +66,34 @@
   pre {
     @apply overflow-x-auto rounded-md border border-line px-4 py-3;
   }
+  .prose {
+    h2 {
+      @apply mt-10 mb-3 border-t border-line pt-8;
+    }
+    p {
+      @apply my-3;
+    }
+    .answer {
+      @apply block text-review;
+    }
+    ul {
+      @apply my-3 list-disc pl-5;
+    }
+    li {
+      @apply mt-1;
+    }
+    table {
+      @apply my-4 block w-full border-collapse overflow-x-auto text-[16px];
+    }
+    th,
+    td {
+      @apply border border-line px-3 py-2 text-left align-top;
+    }
+    th {
+      @apply bg-surface;
+    }
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
