@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const topics = await getCollection('topics');
+const lessons = await getCollection('lessons');
+---
+
+<Base title="Topics">
+  <h1>Topics</h1>
+  <ul class="mt-6">
+    {topics.map(({ id, data }) => (
+      <li class="border-line border-b">
+        <a href={`${base}/topics/${id}/`} class="hover:bg-surface block py-3 no-underline">
+          <span class="text-ink font-bold">{data.title}</span>
+          <span class="text-muted block">{data.summary}</span>
+          <span class="text-muted block font-mono text-[13px]">
+            {lessons.filter((l) => l.id.startsWith(`${id}/`)).length} lessons · about {data.minutes}{' '}
+            min
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

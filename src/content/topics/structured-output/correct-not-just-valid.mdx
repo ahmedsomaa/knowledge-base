@@ -1,0 +1,193 @@
+---
+title: Valid is not the same as correct
+order: 3
+minutes: 30
+after: Ask for a shape, not a paragraph
+objective: let the model say a fact is missing, tell it what each field means, and check its answer in code
+concepts: [nullable, description, schema in the prompt, checks in code]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+## The problem
+
+A post that names no job title still gets one. The JSON is valid and wrong. Nothing crashes, so nobody notices.
+
+## Before you start
+
+Save a second made-up post as `vague.txt`:
+
+```text
+We need someone who has shipped things. Python helps. Come build with us.
+```
+
+## Walkthrough
+
+**First, give the model a way out.** Keep every field required, and allow `null`:
+
+```ts
+const JobPost = z.object({
+  title: z.string().nullable(),
+  years: z
+    .number()
+    .nullable()
+    .describe('Minimum years asked for. null if the post gives no number.'),
+  yearsQuote: z.string().nullable().describe('The exact words from the post that state the years.'),
+  skills: z.array(z.string()),
+});
+```
+
+This was not enough. On `vague.txt`, which names no title, the model answered `Software Engineer`. On `post.txt` the `yearsQuote` was just `"+"`. It behaved as if it had never seen the descriptions.
+
+**Second, say it in the prompt too.** `format` holds the shape; the prompt explains the meaning:
+
+```ts
+const schema = z.toJSONSchema(JobPost);
+
+const content = `Read this job post. Use null for anything the post does not state. Never guess.
+JSON schema:
+${JSON.stringify(schema)}
+
+Job post:
+${post}`;
+```
+
+Then send `content` as the message and `schema` as `format`. With this, `vague.txt` gave `years: null`, and `post.txt` gave `years: 5` with the quote `5+ years`. It still was not perfect: on `vague.txt` the title became `Someone who has shipped things`, which is not a job title.
+
+**Third, check in code.**
+
+```ts
+function problems(data: z.infer<typeof JobPost>, post: string): string[] {
+  const found: string[] = [];
+  if (data.years !== null && (data.years < 0 || data.years > 30)) found.push('years out of range');
+  if (data.yearsQuote !== null && !post.includes(data.yearsQuote)) found.push('quote not in post');
+  return found;
+}
+```
+
+<Flow
+  caption="Three layers, each catching what the one before misses."
+  steps={[
+    'schema in format: right shape',
+    'schema and rules in the prompt: meaning',
+    'checks in code: catch what is left',
+  ]}
+/>
+
+## Predict
+
+Send only `format`, with no rules and no schema in the prompt. `title` is nullable. What is `title` for `vague.txt`?
+
+<details>
+<summary>Show answer</summary>
+
+In the test run it was `Software Engineer`. The post never says that.
+
+**Likely wrong answer:** “`null`, the schema allows it.” Allowing `null` does not tell the model when to use it.
+
+</details>
+
+## Try
+
+**1. Basic.** Add `company`, nullable, and describe when it is `null`.
+
+<details>
+<summary>Hint</summary>
+
+Chain `.nullable()` and `.describe()`.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+`company: z.string().nullable().describe('null if the post names no company'),`
+
+</details>
+
+**2. Applied.** Call `problems` on the parsed data for both posts and print what it finds.
+
+<details>
+<summary>Hint</summary>
+
+It needs the data and the post text.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+`console.log(problems(data, post));`
+
+</details>
+
+**3. Analytical.** A post says “3 to 5 years”. One `years` field cannot hold that. Change the schema, and say what each field means.
+
+<details>
+<summary>Hint</summary>
+
+What does “5+” leave open?
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+Use `minYears` and `maxYears`, both nullable, each with a description. For “5+ years”, `maxYears` is `null`.
+
+</details>
+
+## Debug
+
+One run returned `years: 5` and `yearsQuote: "+"`. `problems` found nothing. Why is the check useless here?
+
+<details>
+<summary>Show answer</summary>
+
+`"+"` really is in the post, so `includes` passes. A quote proves nothing unless it holds the fact. Check that too:
+
+```ts
+if (data.years !== null && !data.yearsQuote?.includes(String(data.years))) {
+  found.push('quote does not show the years');
+}
+```
+
+This will also flag posts that write “five years” in words. A flag means “look”, not “wrong”.
+
+**Likely wrong answer:** “the model lied, nothing to do.” The check was too weak, and that you can fix.
+
+</details>
+
+## Recap
+
+A schema fixes shape, not truth. Allow `null`, explain the fields in the prompt, and check in code. Common mistake: believing a description in the schema was read.
+
+## Review later
+
+**Why is nullable alone not enough?**
+
+<details>
+<summary>Show answer</summary>
+
+It lets the model answer `null`, but does not tell it when to.
+
+</details>
+
+**What makes a quote check meaningful?**
+
+<details>
+<summary>Show answer</summary>
+
+The quote is in the post and also contains the value it is meant to support.
+
+</details>
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama: structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- [Zod: JSON Schema](https://zod.dev/json-schema)
+- [Zod: defining schemas](https://zod.dev/api)
+
+The results for the two posts are from our own test runs.

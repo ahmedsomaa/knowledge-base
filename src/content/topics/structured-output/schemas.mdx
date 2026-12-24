@@ -1,0 +1,200 @@
+---
+title: Ask for a shape, not a paragraph
+order: 2
+minutes: 30
+after: Your first model call
+objective: describe the fields you want with a schema and get typed data back
+concepts: [schema, format, parse, temperature]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+## The problem
+
+Last lesson's reply was prose. Your code needs `years` as a number and `skills` as a list, every time.
+
+## Words
+
+| Word          | Meaning                                              | Easy to confuse with              |
+| ------------- | ---------------------------------------------------- | --------------------------------- |
+| Schema        | A description of the fields and types you accept     | An example of one reply           |
+| `format`      | The request field that holds the reply to a schema   | Asking for JSON in the prompt     |
+| Zod           | A TypeScript library for writing schemas             | TypeScript types, gone at runtime |
+| `temperature` | How much chance goes into each token; 0 is steadiest | A measure of correctness          |
+
+## Before you start
+
+Zod came with `bun install` in the last lesson.
+
+## Walkthrough
+
+Replace `read.ts`:
+
+```ts
+import ollama from 'ollama';
+import { z } from 'zod';
+
+const JobPost = z.object({
+  title: z.string(),
+  skills: z.array(z.string()),
+  years: z.number(),
+});
+
+const post = await Bun.file('post.txt').text();
+
+const response = await ollama.chat({
+  model: 'qwen3.5:4b',
+  messages: [{ role: 'user', content: `Read this job post.\n\n${post}` }],
+  format: z.toJSONSchema(JobPost),
+  think: false,
+  options: { temperature: 0, num_predict: 500 },
+});
+
+const data = JobPost.parse(JSON.parse(response.message.content));
+console.log(response.done_reason, data);
+```
+
+- `JobPost` is one definition used twice: Ollama gets it as JSON Schema, and `parse` checks the reply against it.
+- `format` holds the reply to the schema.
+- `JSON.parse` turns text into an object. `JobPost.parse` throws if the object has the wrong shape, and gives you a typed value.
+- `temperature: 0` makes runs steadier.
+
+<Flow
+  caption="You write the shape once and use it twice."
+  steps={[
+    'Zod schema',
+    'JSON Schema sent in format',
+    'reply held to that shape',
+    'JSON.parse, then JobPost.parse',
+  ]}
+/>
+
+## Predict
+
+Add `salary: z.number()` to the schema. The post says nothing about salary. What comes back?
+
+<details>
+<summary>Show answer</summary>
+
+A number that the post never gave. Some runs returned a believable one, like `160000`. In others the model wrote digit after digit until `num_predict` stopped it, and the JSON was broken.
+
+**Likely wrong answer:** “the request fails” or “the field is left out”. The schema forces a number to be there. It does not make one true. Lesson 3 starts fixing this.
+
+</details>
+
+## Try
+
+**1. Basic.** Add `company` as a string.
+
+<details>
+<summary>Hint</summary>
+
+It goes inside `z.object`, like `title`.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+`company: z.string(),`
+
+</details>
+
+**2. Applied.** Add `seniority`, allowed values `junior`, `mid`, `senior`, `lead`.
+
+<details>
+<summary>Hint</summary>
+
+Zod has a type for a fixed list of strings.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+`seniority: z.enum(['junior', 'mid', 'senior', 'lead']),`
+
+</details>
+
+**3. Analytical.** Split `skills` into `required` and `niceToHave`. Where does Docker land?
+
+<details>
+<summary>Hint</summary>
+
+Two arrays of strings. The post says Docker is “a plus”.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+```ts
+required: z.array(z.string()),
+niceToHave: z.array(z.string()),
+```
+
+In the test run, Docker landed in `required` and `niceToHave` was empty. Adding `.describe()` to the field changed nothing. Saying it in the prompt fixed it:
+
+```ts
+content: `Read this job post.
+Put skills the post calls optional or "a plus" in niceToHave, not in required.
+
+${post}`,
+```
+
+Lesson 3 builds on this.
+
+</details>
+
+## Debug
+
+`skills` has keys like `TypeScript` on one post and `shipping` on another, and you never know which to read. Why?
+
+```ts
+const JobPost = z.object({ skills: z.record(z.string(), z.number()) });
+```
+
+<details>
+<summary>Show answer</summary>
+
+A record fixes no key names, so the model invents them. Name what you want:
+
+```ts
+skills: z.array(z.object({ name: z.string(), years: z.number().nullable() })),
+```
+
+**Likely wrong answer:** “lower the temperature.” It was already 0. The schema is what left the names open.
+
+</details>
+
+## Recap
+
+Write the schema once with Zod, send it in `format`, check the reply with `parse`. Common mistake: trusting a value because the shape is right.
+
+## Review later
+
+**What does a schema guarantee, and what does it not?**
+
+<details>
+<summary>Show answer</summary>
+
+The shape and types of a finished reply. Not that the values are true, and not that the reply finishes.
+
+</details>
+
+**How do you ask for a list of pairs whose names you do not know?**
+
+<details>
+<summary>Show answer</summary>
+
+An array of objects, each with a name field and a value field.
+
+</details>
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama: structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- [Zod: JSON Schema](https://zod.dev/json-schema)
+- [Zod: defining schemas](https://zod.dev/api)

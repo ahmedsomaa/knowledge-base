@@ -1,0 +1,196 @@
+---
+title: Your first model call
+order: 1
+minutes: 25
+after: nothing
+objective: send a job post to a local model and read the reply, the token counts and why it stopped
+concepts: [message, token, num_predict, done_reason]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+## The problem
+
+You have a job post as text and want a program, not a chat window, to read it. That means sending a request and reading what comes back, including whether the reply is complete.
+
+## Words
+
+| Word          | Meaning                                                  | Easy to confuse with                 |
+| ------------- | -------------------------------------------------------- | ------------------------------------ |
+| `messages`    | The conversation you send, as a list of turns with roles | One prompt string                    |
+| Token         | A piece of text the model reads or writes                | A word or a character                |
+| `num_predict` | The most tokens the model may generate                   | A target length                      |
+| `done_reason` | Why the model stopped                                    | An error: it comes with a good reply |
+| Thinking      | Reasoning the model writes before its answer             | The answer                           |
+
+## Before you start
+
+Do the [path setup](/knowledge-base/paths/ai-engineer/#before-you-start) once, then:
+
+```bash
+cd projects/structured-output
+bun install
+```
+
+Save this made-up post as `post.txt`:
+
+```text
+Example Co is hiring a Senior AI Engineer.
+You have 5+ years building software and know TypeScript and PostgreSQL.
+Experience with Docker is a plus.
+```
+
+## Walkthrough
+
+Put this in `read.ts` and run it with `bun read.ts`:
+
+```ts
+import ollama from 'ollama';
+
+const post = await Bun.file('post.txt').text();
+
+const response = await ollama.chat({
+  model: 'qwen3.5:4b',
+  messages: [{ role: 'user', content: `What skills does this job post ask for?\n\n${post}` }],
+  think: false,
+});
+
+console.log(response.message.content);
+console.log(response.done_reason, response.prompt_eval_count, response.eval_count);
+```
+
+- `ollama.chat` sends the request to Ollama on your own computer.
+- `response.message.content` is the reply text.
+- `done_reason` is `stop` when the model finished on its own.
+- `prompt_eval_count` is the tokens you sent, `eval_count` the tokens it wrote.
+- `think: false` asks the model not to write reasoning first. It is on by default for this model.
+
+The first run is slower, because Ollama has to load the model.
+
+<Flow
+  caption="One request, one reply."
+  steps={[
+    'read.ts builds the messages',
+    'Ollama runs qwen3.5:4b',
+    'reply: content, done_reason, token counts',
+    'your code reads all of them',
+  ]}
+/>
+
+## Predict
+
+You add `options: { num_predict: 5 }`. What prints, and is it an error? Write your guess, then run it.
+
+<details>
+<summary>Show answer</summary>
+
+It is not an error. You get a few words and `done_reason` is `length`: the reply hit your ceiling.
+
+**Likely wrong answer:** “the model writes a five-token summary.” `num_predict` cuts the reply off. The model does not plan around it.
+
+</details>
+
+## Try
+
+**1. Basic.** Print only the two token counts, on one line.
+
+<details>
+<summary>Hint</summary>
+
+Both are fields on `response`.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+`console.log(response.prompt_eval_count, response.eval_count);`
+
+</details>
+
+**2. Applied.** Read the file name from the command line, so `bun read.ts other.txt` works.
+
+<details>
+<summary>Hint</summary>
+
+Look at `Bun.argv`.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+The first two entries of `Bun.argv` are Bun and your script.
+
+```ts
+const post = await Bun.file(Bun.argv[2] ?? 'post.txt').text();
+```
+
+</details>
+
+**3. Analytical.** Run the same post three times. Are the replies the same? What does that mean for code that reads them?
+
+<details>
+<summary>Hint</summary>
+
+Compare the headings and bullet points, not only the facts.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+The wording and layout differ. Code that splits this text on commas or bullet points will break. The next lesson solves that.
+
+</details>
+
+## Debug
+
+This prints `undefined` for the count. Why?
+
+```ts
+console.log(response.eval_tokens);
+```
+
+<details>
+<summary>Show answer</summary>
+
+There is no `eval_tokens`. The field is `eval_count`. TypeScript would tell you, but `bun read.ts` runs the file without checking types.
+
+**Likely wrong answer:** “the model wrote nothing.” The text printed fine, so it wrote something.
+
+</details>
+
+## Recap
+
+A call takes a model and messages. A reply has text, a reason for stopping and token counts. Common mistake: reading the text without looking at `done_reason`. You can now call a model from code.
+
+## Review later
+
+After 1, 3, 7 and 14 days, answer from memory.
+
+**What does `done_reason: 'length'` tell you?**
+
+<details>
+<summary>Show answer</summary>
+
+The reply hit your ceiling and is cut off.
+
+</details>
+
+**Which count is what you sent, and which is what the model wrote?**
+
+<details>
+<summary>Show answer</summary>
+
+`prompt_eval_count` is sent, `eval_count` is written.
+
+</details>
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama JavaScript library](https://github.com/ollama/ollama-js)
+- [Ollama: usage metrics](https://docs.ollama.com/api/usage)
+- [Ollama: thinking](https://docs.ollama.com/capabilities/thinking)

@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { parseChecklist } from '../../../lib/checklist';
+
+export async function getStaticPaths() {
+  return (await getCollection('topics')).map((topic) => ({
+    params: { topic: topic.id },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+// A topic's project lives in projects/<topic id>/; its README checklist is the progress shown here.
+const readmes = import.meta.glob<string>('/projects/*/README.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const tasks = parseChecklist(readmes[`/projects/${topic.id}/README.md`] ?? '');
+const { Content } = await render(topic);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const lessons = (await getCollection('lessons', ({ id }) => id.startsWith(`${topic.id}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base title={topic.data.title}>
+  <p class="text-muted font-mono text-[13px]">
+    <a href={`${base}/topics/`}>Topics</a>
+  </p>
+  <h1>{topic.data.title}</h1>
+  <p class="text-muted mt-2 italic">{topic.data.summary}</p>
+  <p class="mt-4">
+    <b>You will:</b> {topic.data.youWill.join(', ')}
+  </p>
+  <p>
+    <b>Know first:</b> {topic.data.knowFirst}
+  </p>
+  <div class="prose">
+    <h2>Lessons</h2>
+    <ol class="list-decimal pl-5">
+      {lessons.map(({ id, data }) => (
+        <li>
+          <a href={`${base}/topics/${id}/`}>{data.title}</a>{' '}
+          <span class="text-muted">· {data.minutes} min</span>
+        </li>
+      ))}
+    </ol>
+    {tasks.length > 0 && (
+      <>
+        <h2>Your project</h2>
+        <p>
+          {tasks.filter((t) => t.done).length} of {tasks.length} done. Code goes in{' '}
+          <code>projects/{topic.id}/</code>.
+        </p>
+        <ul class="!list-none !pl-0">
+          {tasks.map(({ done, text }) => (
+            <li class:list={[done ? 'text-understood' : 'text-muted']}>
+              {done ? '✓' : '○'} {text}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    <Content />
+  </div>
+</Base>

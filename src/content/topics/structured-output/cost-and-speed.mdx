@@ -1,0 +1,162 @@
+---
+title: What it costs and how long it takes
+order: 5
+minutes: 25
+after: When it fails
+objective: measure tokens and time for one post, estimate 1,000, and compare with a paid model
+concepts: [load time, output tokens, thinking, price per million tokens]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+## The problem
+
+“It works” is half an answer. The other half: how long a thousand posts take on your machine, and what they would cost on a paid model.
+
+## Before you start
+
+Your `read.ts`. A local model costs no money, so the price you pay is time.
+
+## Walkthrough
+
+Ollama reports times in nanoseconds:
+
+```ts
+const seconds = (ns: number) => (ns / 1e9).toFixed(1);
+
+console.log({
+  total: seconds(response.total_duration),
+  load: seconds(response.load_duration),
+  sent: response.prompt_eval_count,
+  written: response.eval_count,
+});
+```
+
+- `load_duration` is the time to load the model. You pay it when the model was not in memory.
+- `written` drives most of the time. Fewer tokens, faster reply.
+
+<Flow
+  caption="Where the time goes."
+  steps={[
+    'load the model (first call)',
+    'read your prompt',
+    'think, if thinking is on',
+    'write the answer',
+  ]}
+/>
+
+## Predict
+
+You remove `think: false`. What happens to `written` and `total`?
+
+<details>
+<summary>Show answer</summary>
+
+Both go up a lot. In one test on the same question, the reply went from 120 tokens and 4 seconds to 647 tokens and 21 seconds.
+
+**Likely wrong answer:** “the same, the answer is the same.” The reasoning is generated too, and counts.
+
+</details>
+
+## Try
+
+**1. Basic.** Print the numbers for `post.txt`. Run it twice.
+
+<details>
+<summary>Hint</summary>
+
+Compare `load` between the two runs.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+The first run includes loading. The second is close to zero there, so use the second.
+
+</details>
+
+**2. Applied.** From one measured run, estimate 1,000 posts in minutes.
+
+<details>
+<summary>Hint</summary>
+
+Leave load time out; it happens once.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+Seconds per post × 1,000 ÷ 60. At 2 seconds a post, about 33 minutes.
+
+</details>
+
+**3. Analytical.** A paid model, Claude Haiku 5.5, lists 0.10 dollars per million input tokens and 0.50 per million output tokens for prompts up to 100,000 tokens (read on 2026-12-24). What would 1,000 posts cost at 1,000 tokens in and 200 out? What else would you weigh?
+
+<details>
+<summary>Hint</summary>
+
+Work out each side in millions of tokens.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+Input 1,000,000 tokens × 0.10 = 0.10 dollars. Output 200,000 × 0.50 = 0.10 dollars. Total **0.20 dollars**. The made-up token numbers are for the sum only.
+
+Also weigh: how often each gets the fields right, speed, and whether the text may leave your computer.
+
+</details>
+
+## Debug
+
+```ts
+console.log('seconds', response.total_duration / 1000);
+```
+
+This reports hours for a two-second call.
+
+<details>
+<summary>Show answer</summary>
+
+The times are in nanoseconds. Divide by `1e9`.
+
+**Likely wrong answer:** “they are milliseconds, the model is slow.” Check the unit before you blame the model.
+
+</details>
+
+## Recap
+
+Read time and token counts from the reply. Thinking costs both. Leave load time out of estimates. Common mistake: choosing a model before measuring.
+
+## Review later
+
+**Why can the first call be slow?**
+
+<details>
+<summary>Show answer</summary>
+
+Ollama has to load the model into memory.
+
+</details>
+
+**Why does thinking cost time even though you do not use it?**
+
+<details>
+<summary>Show answer</summary>
+
+The model writes those tokens before the answer.
+
+</details>
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama: usage metrics](https://docs.ollama.com/api/usage)
+- [Ollama: thinking](https://docs.ollama.com/capabilities/thinking)
+- [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+The timings are from our own test runs.

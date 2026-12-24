@@ -1,0 +1,202 @@
+---
+title: When it fails
+order: 4
+minutes: 30
+after: Valid is not the same as correct
+objective: handle a cut-off reply, a failed request and a slow one without crashing or saving bad data
+concepts: [done_reason, errors, timeout, retry]
+---
+
+import Flow from '../../../components/Flow.astro';
+
+## The problem
+
+Across hundreds of posts, something goes wrong: a reply hits the ceiling, Ollama is not running, or one request never ends. One unhandled case stops the run, or saves half an answer.
+
+## Words
+
+| Word          | What happens                           | Where you see it          |
+| ------------- | -------------------------------------- | ------------------------- |
+| Truncation    | Reply cut off at `num_predict`         | `done_reason` is `length` |
+| Request error | No reply: unknown model, Ollama not up | A thrown error            |
+| Timeout       | You stop waiting                       | A thrown `TimeoutError`   |
+
+## Before you start
+
+Your `read.ts` from the last lesson. Move the prompt into a function `prompt(post)` and keep `schema` next to it.
+
+## Walkthrough
+
+Look at `done_reason` before you parse. Half a JSON object is not JSON, and `JSON.parse` throws.
+
+```ts
+import { Ollama } from 'ollama';
+
+const ollama = new Ollama({
+  fetch: ((url, init) =>
+    fetch(url, { ...init, signal: AbortSignal.timeout(60_000) })) as typeof fetch,
+});
+
+async function readPost(post: string, limit = 500) {
+  const response = await ollama.chat({
+    model: 'qwen3.5:4b',
+    messages: [{ role: 'user', content: prompt(post) }],
+    format: schema,
+    think: false,
+    options: { temperature: 0, num_predict: limit },
+  });
+
+  if (response.done_reason !== 'stop') {
+    return { ok: false as const, reason: response.done_reason };
+  }
+  const parsed = JobPost.safeParse(JSON.parse(response.message.content));
+  if (!parsed.success) return { ok: false as const, reason: 'wrong shape' };
+  return { ok: true as const, data: parsed.data };
+}
+```
+
+- `safeParse` returns a result instead of throwing.
+- The custom `fetch` gives every request a time limit of 60 seconds.
+- `num_predict` is your guard against a reply that never ends.
+
+<Flow
+  caption="Only the last step saves data."
+  steps={[
+    'request throws? log it, next post',
+    'done_reason not stop? log it, do not parse',
+    'wrong shape? log it',
+    'run your checks, then save',
+  ]}
+/>
+
+## Predict
+
+You call `readPost(post, 10)`. What comes back? Does it throw?
+
+<details>
+<summary>Show answer</summary>
+
+`{ ok: false, reason: 'length' }`. It does not throw: the request succeeded.
+
+**Likely wrong answer:** “a JSON error.” That is what you would get if you parsed without looking at `done_reason`.
+
+</details>
+
+## Try
+
+**1. Basic.** Run `readPost(post, 10)` and print the result.
+
+<details>
+<summary>Hint</summary>
+
+It is an `async` function.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+`console.log(await readPost(post, 10));`
+
+</details>
+
+**2. Applied.** When the reason is `length`, try once more with double the limit.
+
+<details>
+<summary>Hint</summary>
+
+Once. Not a loop.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+```ts
+let result = await readPost(post);
+if (!result.ok && result.reason === 'length') result = await readPost(post, 1000);
+```
+
+A loop with no end can run all night on a post that never finishes.
+
+</details>
+
+**3. Analytical.** Catch errors so one bad post does not stop a run of ten. Which errors should stop the run?
+
+<details>
+<summary>Hint</summary>
+
+Ask: would the next post fail the same way? A missing model gives status 404.
+
+</details>
+
+<details>
+<summary>Show answer</summary>
+
+```ts
+try {
+  console.log(await readPost(post));
+} catch (error) {
+  if (!(error instanceof Error) || error.name !== 'TimeoutError') throw error;
+  console.error('too slow, skipped');
+}
+```
+
+A timeout or a bad reply belongs to one post. A missing model or a stopped Ollama fails every post, so stop.
+
+</details>
+
+## Debug
+
+```ts
+const result = await readPost(post);
+console.log(result.data.skills);
+```
+
+TypeScript rejects the second line. Why is that good?
+
+<details>
+<summary>Show answer</summary>
+
+`data` exists only when `ok` is `true`, so you must handle failure first:
+
+```ts
+if (result.ok) console.log(result.data.skills);
+else console.log('skipped:', result.reason);
+```
+
+**Likely wrong answer:** “silence it with `as any`.” Then a failed read crashes later, far from the cause.
+
+</details>
+
+## Recap
+
+Errors throw; `done_reason` comes with a reply. Parse only on `stop`. Always set a token limit and a time limit. Common mistake: catching everything and carrying on.
+
+## Review later
+
+**Why set `num_predict` when you want the whole answer?**
+
+<details>
+<summary>Show answer</summary>
+
+A reply can run on without ending. The limit stops it.
+
+</details>
+
+**Which failure should stop the whole run?**
+
+<details>
+<summary>Show answer</summary>
+
+One that would hit every post, like a missing model or Ollama not running.
+
+</details>
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama: errors](https://docs.ollama.com/api/errors)
+- [Ollama JavaScript library](https://github.com/ollama/ollama-js)
+- [Zod: basic usage](https://zod.dev/basics)

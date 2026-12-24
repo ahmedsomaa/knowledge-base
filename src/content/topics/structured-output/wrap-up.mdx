@@ -1,0 +1,103 @@
+---
+title: 'Wrap-up: the job post reader'
+order: 6
+minutes: 40
+after: What it costs and how long it takes
+objective: run your reader on ten real posts and explain every wrong field
+concepts: [schema, nullable, checks in code, done_reason, tokens and time]
+---
+
+## From memory
+
+With no page open, explain: what a schema guarantees, when you parse a reply, and where the time goes.
+
+<details>
+<summary>Show answer</summary>
+
+Shape and types, not truth. Parse only when `done_reason` is `stop`. Time goes to loading, reading the prompt, thinking and writing.
+
+</details>
+
+## Connect
+
+**How do `format` and the schema in the prompt differ?**
+
+<details>
+<summary>Show answer</summary>
+
+`format` holds the reply to a shape. The prompt tells the model what the fields mean.
+
+</details>
+
+**Why does `nullable` matter more once you save the data?**
+
+<details>
+<summary>Show answer</summary>
+
+A made-up value looks like a real one in a table. `null` stays visibly unknown.
+
+</details>
+
+## Old mistakes
+
+Open the lessons' review questions and redo every one you got wrong. Then these three traps:
+
+**A reply is valid JSON. Is it right?**
+
+<details>
+<summary>Show answer</summary>
+
+Not necessarily. Compare it with the post.
+
+</details>
+
+**A quote check passes. What can still be wrong?**
+
+<details>
+<summary>Show answer</summary>
+
+The quote may not contain the fact, like `"+"` for five years.
+
+</details>
+
+**The request succeeded. Is the reply complete?**
+
+<details>
+<summary>Show answer</summary>
+
+Only if `done_reason` is `stop`.
+
+</details>
+
+## Project
+
+In `projects/structured-output/`, collect ten real job posts as text files in a `posts/` folder. Git ignores it. Read them all with one command and write `results.json`.
+
+Done when:
+
+- All ten are parsed, or each failure has a logged reason.
+- You checked every field by hand against its post and wrote each wrong one in `mistakes.md`.
+- You wrote down seconds per post.
+
+<details>
+<summary>Show hint</summary>
+
+```ts
+for await (const name of new Bun.Glob('*.txt').scan('posts')) {
+  const post = await Bun.file(`posts/${name}`).text();
+  // call readPost, collect the result
+}
+```
+
+</details>
+
+## Gaps
+
+For each line in `mistakes.md`, pick the lesson that covers it and redo that one. Keep the file: it is your first test set. Turning it into a score is called an eval, and it is the next topic.
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama: structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)

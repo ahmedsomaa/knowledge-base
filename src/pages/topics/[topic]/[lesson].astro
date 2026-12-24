@@ -1,0 +1,47 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return lessons.map((lesson) => {
+    const [topic, name] = lesson.id.split('/');
+    const siblings = lessons.filter((l) => l.id.startsWith(`${topic}/`));
+    const i = siblings.indexOf(lesson);
+    return {
+      params: { topic, lesson: name },
+      props: { lesson, previous: siblings[i - 1], next: siblings[i + 1] },
+    };
+  });
+}
+
+const { lesson, previous, next } = Astro.props;
+const { Content } = await render(lesson);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const topic = await getEntry('topics', Astro.params.topic!);
+---
+
+<Base title={lesson.data.title}>
+  <p class="text-muted font-mono text-[13px]">
+    <a href={`${base}/topics/${topic!.id}/`}>{topic!.data.title}</a>
+  </p>
+  <h1>{lesson.data.title}</h1>
+  <p class="text-muted mt-2 font-mono text-[13px]">
+    about {lesson.data.minutes} min · after: {lesson.data.after}
+  </p>
+  <p class="mt-4">
+    <b>You can:</b> {lesson.data.objective}.
+  </p>
+  <p class="text-muted font-mono text-[13px]">{lesson.data.concepts.join(' · ')}</p>
+  <div class="prose">
+    <Content />
+  </div>
+  <nav class="border-line mt-10 flex justify-between gap-4 border-t pt-4">
+    <span>
+      {previous && <a href={`${base}/topics/${previous.id}/`}>Previous: {previous.data.title}</a>}
+    </span>
+    <span class="text-right">
+      {next && <a href={`${base}/topics/${next.id}/`}>Next: {next.data.title}</a>}
+    </span>
+  </nav>
+</Base>

@@ -4,3 +4,6 @@ design/
 .claude/
 bun.lock
 *.md
+
+# Learner code; formatted however the learner likes.
+projects/
