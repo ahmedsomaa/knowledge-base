@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Career path overviews for AI Engineer, Data Engineer, Forward Deployed Engineer and Product Designer, each with its skills and sources. Each shows a fit score and verdict, the list runs best fit first, and AI Engineer is tagged as recommended.
 
 - A logo design skill in `.claude/skills/logo`.
+- Project settings that allow the test, build and format checks to run without a prompt.
 - A README note on protecting `main` and when merged branches are deleted.
 
 ### Security
