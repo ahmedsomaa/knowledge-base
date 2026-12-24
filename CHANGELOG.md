@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The current version in the footer, linked to its changelog entry.
+
 ## [0.4.0] - 2026-12-24
 
 The first topic
