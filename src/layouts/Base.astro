@@ -16,13 +16,19 @@ const nav =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <title>{title ? `${title} · ` : ''}My Knowledge Base</title>
   </head>
   <body class="flex min-h-screen flex-col">
     <header class="border-line border-b">
       <nav class="max-w-wide mx-auto flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
-        <a href={`${base}/`} class="text-ink mr-auto font-bold no-underline">
+        <a
+          href={`${base}/`}
+          class="text-ink mr-auto flex items-center gap-2 font-bold no-underline"
+        >
+          <img src={`${base}/favicon.svg`} alt="" width="24" height="24" />
           My Knowledge Base
         </a>
         {links.map((name) => (

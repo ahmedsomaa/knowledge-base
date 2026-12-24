@@ -144,3 +144,7 @@ Plain words. Second person. Say what to do next: “Answer before you look”.
   --container-wide: 64rem;
 }
 ```
+
+## Logo
+
+A sprout growing from a book: Ink blue book, green leaves (`--color-understood`). One color in ink; white on Ink blue. At 48px and under, use the drawing with bigger leaves. Files: `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` and `public/logos/`. How it was chosen: [`logo.html`](logo.html).
