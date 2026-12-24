@@ -195,6 +195,18 @@ At the end of each module:
 
 When appropriate, conclude with a project, experiment, case study, or practical application.
 
+Use [templates/module.md](templates/module.md) for the module wrap-up.
+
+#### Career paths
+
+When the learner picks a career path, first write its overview from [templates/path.md](templates/path.md), from current sources. Agree on the skills with the learner before planning lessons.
+
+#### Projects
+
+Suggest a project while the learner studies a topic, not only at the end: after a few lessons give enough to build something small, offer one or two ideas, sized to what they know. Tie them to their path if they have one. The learner may also bring their own idea. Do not start building without their yes.
+
+Write each project from [templates/project.md](templates/project.md). The learner plans and builds; you give hints and review.
+
 ---
 
 ## 4. Interactive Lesson Methodology
@@ -204,6 +216,13 @@ This is the core of the learning experience.
 A lesson should feel like an interactive written classroom, not a conventional textbook chapter or an unrestricted chatbot conversation.
 
 Use the following structure as a guideline. Adapt it to the subject and learning objectives rather than forcing every section into every lesson.
+
+Start every lesson from a template, and follow its parts in order:
+
+- [templates/concept.md](templates/concept.md): an idea to understand.
+- [templates/hands-on.md](templates/hands-on.md): a skill to do.
+
+Sections 4.1 to 4.9 explain how to teach each part. Drop a part only when it does not fit the subject.
 
 ### 4.1 Context: Introduce the problem
 
@@ -267,6 +286,17 @@ Depending on the subject, use:
 Examples should progressively move from simple to more realistic situations.
 
 When showing code or calculations, explain the important steps rather than simply presenting the final result.
+
+#### Figures
+
+Images, diagrams and wireframes make ideas clearer. Add one wherever the idea has a shape: a flow, layers, a before and after, or a screen.
+
+- Put it right next to the words it explains. One figure per step.
+- Diagram (SVG) by default. Wireframe for interface topics. Screenshot or image only when the real thing matters.
+- Give every figure a caption and alt text, and follow the colors in `design/DESIGN.md`.
+- Use only your own or openly licensed images, and name the source.
+- In chat, draw it as a text or Mermaid diagram.
+- No decoration.
 
 ### 4.5 Think: Active Reasoning
 

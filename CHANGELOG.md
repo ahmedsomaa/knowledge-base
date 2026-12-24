@@ -7,37 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
+## [0.2.0] - 2026-12-24
 
-- `README.md` rewritten: the repo is now a learning knowledge base.
+A new start as a knowledge base
 
-### Removed
-
-- Everything except `.github`, `.claude`, `LICENSE`, `README.md` and this changelog, to start over. The site, docs and agent rules remain in git history.
+The repo is rebuilt with Astro to study by topic, career path and project.
 
 ### Added
 
-- Lessons FND.12 to FND.21 written: the three AI roads are now fully written (FND 21, AGT 45, AIE 43).
-- The AGT road written in full: AGT.01 to AGT.45.
-- The AIE road written in full: AIE.01 to AIE.43, including the libraries (AI SDK, TanStack AI, LangChain, LangGraph, LangSmith, Claude Agent SDK), three build briefs, and the AI Engineer and Forward Deployed Engineer lessons.
-- Timeline stops for AIE lessons; timeline dots now read FND and AIE ticks.
-- A favicon on every page.
-- `CLAUDE.md`: which model to use for which job.
-- GitHub Actions workflow that deploys `site/` to GitHub Pages on every push to `main`.
+- The Astro site: Tailwind CSS v4, MDX, code highlighting, Pagefind indexing, a header, a footer, Home, placeholder section pages and a 404 page.
+- A changelog page at `/changelog/`, built from this file.
+- Design docs in `design/`: index, brief, wireframes, design system, high-fidelity screens and `DESIGN.md`, all approved.
+- Lesson, module, project and career path templates, and figures in the lesson skill.
+- Product briefing, wireframing and high-fidelity skills.
+- Project rules in `.claude/rules/`, including commits, draft pull requests and step comments.
+- A pull request template.
+- Format, test and build checks on pull requests and before every deploy.
 
 ### Changed
 
-- FND.01 made simpler: the two game steps each get their own greyscale figure under their paragraph, every quote is followed by a plain-words line, the Dartmouth bet is explained and contrasted with Turing's test, check 1 asks why a poll fails instead of naming it, key terms match the body, and Try it runs a real blind game.
-- `AGENTS.md`: lesson rules for plain-words quotes, exact quotation marks, key terms that match the body, checks that test reasoning, and one figure per step.
-- `AGENTS.md` (and so `CLAUDE.md`): commit messages follow Conventional Commits, with the changelog updated in the same commit.
-- FND.01 explains the imitation game in two steps: the original man/woman/interrogator game, then the machine in A's place, with a two-card comparison figure, Turing's own sample exchange, a roles check, and a clearer caveat that passing is not understanding.
-- The favicon is now the Duoicons `book-2` icon (MIT) in the site blue, in place of the orange tick.
-- The FND and AGT cards no longer show a "written" count.
-- Links to `LICENSE`, `AGENTS.md` and `docs/` now point to GitHub, so they work on GitHub Pages.
+- **Breaking:** the site is served from `/knowledge-base/` and is built with Astro, instead of uploading `site/`. Old page addresses no longer work.
+- The repo and site are now named My Knowledge Base.
 
-### Fixed
+### Removed
 
-- AIE.24 is marked written and linked on the AIE road page.
+- **Breaking:** the old Study Desk site, its lessons, docs and agent rules. They remain in git history up to the `v0.1.0` tag and the `main` history.
 
 ## [0.1.0] - 2026-12-07
 
@@ -54,5 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs: goals, progress, resources, design and the lesson contract in `docs/`, plus `AGENTS.md` for agents working in the repo.
 - Copyright footer on every page, MIT `LICENSE`, `.gitignore` and this changelog.
 
-[Unreleased]: https://github.com/ahmedsomaa/study-desk/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/ahmedsomaa/study-desk/releases/tag/v0.1.0
+[Unreleased]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/ahmedsomaa/knowledge-base/releases/tag/v0.1.0
