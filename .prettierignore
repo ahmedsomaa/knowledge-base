@@ -1,0 +1,6 @@
+dist/
+.astro/
+design/
+.claude/
+bun.lock
+*.md

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base>
+  <h1>Nothing here yet</h1>
+  <p class="my-4">Ask Claude: “teach me …” to start a topic.</p>
+  <a
+    href={`${base}/topics/`}
+    class="bg-accent inline-flex min-h-10 items-center rounded-sm px-4 text-white no-underline"
+  >
+    Browse topics
+  </a>
+</Base>

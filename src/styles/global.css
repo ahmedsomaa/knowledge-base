@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource/gentium-book-plus/400.css';
+@import '@fontsource/gentium-book-plus/400-italic.css';
+@import '@fontsource/gentium-book-plus/700.css';
+@import '@fontsource/gentium-book-plus/700-italic.css';
+@import 'hack-font/build/web/hack-subset.css';
+
+@theme {
+  --color-ink: #222222;
+  --color-muted: #5f6368;
+  --color-line: #d6d6d6;
+  --color-surface: #f6f7f9;
+  --color-accent: #3b5284;
+  --color-understood: #2e6b3f;
+  --color-review: #8a5a00;
+  --color-missed: #a8321f;
+  --font-serif: 'Gentium Book Plus', serif;
+  --font-mono: Hack, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --container-reading: 40rem;
+  --container-wide: 64rem;
+}
+
+:root {
+  --astro-code-foreground: var(--color-ink);
+  --astro-code-background: var(--color-surface);
+  --astro-code-token-keyword: var(--color-accent);
+  --astro-code-token-string: var(--color-understood);
+  --astro-code-token-string-expression: var(--color-understood);
+  --astro-code-token-comment: var(--color-muted);
+  --astro-code-token-constant: var(--color-ink);
+  --astro-code-token-function: var(--color-ink);
+  --astro-code-token-parameter: var(--color-ink);
+  --astro-code-token-punctuation: var(--color-ink);
+  --astro-code-token-link: var(--color-accent);
+}
+
+@layer base {
+  /* Every line on the site is dotted. */
+  *,
+  ::before,
+  ::after {
+    --tw-border-style: dotted;
+  }
+
+  body {
+    @apply font-serif text-[16px] leading-[1.6] text-ink md:text-[18px];
+  }
+  h1 {
+    @apply text-[34px] leading-tight;
+  }
+  h2 {
+    @apply text-[28px] leading-tight;
+  }
+  h3 {
+    @apply text-[21px] leading-tight;
+  }
+  a {
+    @apply text-accent underline;
+  }
+  code,
+  pre {
+    @apply font-mono text-[14px];
+  }
+  pre {
+    @apply overflow-x-auto rounded-md border border-line px-4 py-3;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
