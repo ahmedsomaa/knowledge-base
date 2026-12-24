@@ -54,6 +54,12 @@ design/           brief, wireframes, design system, screens
 
 Built with Astro and Tailwind CSS v4. Every pull request is checked for format, tests and build. A push to `main` deploys to GitHub Pages only if all checks pass.
 
+## Branches
+
+A merged pull request's branch is deleted once it has had no commit for three months, which is when [GitHub lists a branch as stale](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/viewing-branches-in-your-repository). This is done by hand. A deleted branch can be restored from its pull request. A branch with unmerged commits is kept until someone decides about it.
+
+`main` is protected: changes go through a pull request that passes the `build` check.
+
 ## License
 
 [MIT](LICENSE).
