@@ -1,0 +1,202 @@
+---
+import { Download, TriangleAlert, Upload } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+
+const button =
+  'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-sm border border-accent px-4';
+const primary = `${button} bg-accent text-white`;
+const secondary = `${button} text-accent`;
+---
+
+<Base title="Settings">
+  <h1>Settings</h1>
+
+  <noscript>
+    <p class="my-4">Progress needs JavaScript.</p>
+  </noscript>
+
+  <section id="main">
+    <h2 class="mt-6">Your progress</h2>
+    <p class="my-2">Saved only in this browser.</p>
+    <p class="text-muted font-mono text-[13px]">
+      Here now: <span id="now">nothing</span> · last export: <span id="last">never</span>
+    </p>
+    <p class="my-4 flex flex-wrap gap-3">
+      <button type="button" class={primary} data-export>
+        <Download size={18} aria-hidden="true" /> Export file
+      </button>
+      <button type="button" class={secondary} data-choose>
+        <Upload size={18} aria-hidden="true" /> Import file
+      </button>
+      <input id="file" type="file" accept="application/json,.json" hidden />
+    </p>
+    <p>
+      <button type="button" id="ask-reset" class="text-accent cursor-pointer underline">
+        Reset progress
+      </button>
+    </p>
+  </section>
+
+  <section id="confirm" hidden>
+    <h2 class="mt-6" tabindex="-1">
+      Replace progress?
+    </h2>
+    <p class="my-2">
+      File: <span id="incoming"></span>
+    </p>
+    <p class="text-muted">
+      Here now: <span id="current"></span>.
+    </p>
+    <p class="my-4 flex flex-wrap gap-3">
+      <button type="button" id="replace" class={primary}>
+        Replace
+      </button>
+      <button type="button" class={secondary} data-back>
+        Cancel
+      </button>
+    </p>
+  </section>
+
+  <section id="reset" hidden>
+    <h2 class="mt-6" tabindex="-1">
+      Reset progress?
+    </h2>
+    <p class="my-2">This removes all progress saved in this browser. It cannot be undone.</p>
+    <p class="my-4">
+      <button type="button" class={secondary} data-export>
+        Export first
+      </button>
+    </p>
+    <label class="block">
+      Type “reset” to confirm
+      <input
+        id="word"
+        autocomplete="off"
+        class="border-line mt-1 block rounded-sm border px-3 py-2"
+      />
+    </label>
+    <p class="my-4 flex flex-wrap gap-3">
+      <button
+        type="button"
+        id="do-reset"
+        class={`${primary} disabled:cursor-default disabled:opacity-50`}
+        disabled
+      >
+        Reset
+      </button>
+      <button type="button" class={secondary} data-back>
+        Cancel
+      </button>
+    </p>
+  </section>
+
+  <p
+    id="status"
+    role="status"
+    class="border-missed text-missed my-4 rounded-md border px-4 py-2"
+    hidden
+  >
+    <TriangleAlert size={18} aria-hidden="true" class="mr-1 inline" />
+    <span></span>
+  </p>
+</Base>
+
+<script>
+  import {
+    describe,
+    emptyProgress,
+    EXPORTED_KEY,
+    parseProgress,
+    PROGRESS_KEY,
+    type Progress,
+  } from '../lib/progress';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const file = $<HTMLInputElement>('file');
+  const word = $<HTMLInputElement>('word');
+  const doReset = $<HTMLButtonElement>('do-reset');
+  let incoming: Progress | null = null;
+
+  const fail = (message: string) => {
+    $('status').hidden = !message;
+    $('status').querySelector('span')!.textContent = message;
+  };
+
+  const current = () => parseProgress(localStorage.getItem(PROGRESS_KEY) ?? '') ?? emptyProgress();
+
+  function show(view: 'main' | 'confirm' | 'reset') {
+    for (const id of ['main', 'confirm', 'reset']) $(id).hidden = id !== view;
+    if (view !== 'main') $(view).querySelector('h2')!.focus();
+  }
+
+  function refresh() {
+    try {
+      $('now').textContent = describe(current());
+      const last = localStorage.getItem(EXPORTED_KEY);
+      $('last').textContent = last ? new Date(last).toLocaleDateString() : 'never';
+    } catch {
+      fail('This browser blocks storage, so progress cannot be saved.');
+    }
+  }
+
+  function exportFile() {
+    try {
+      const exportedAt = new Date().toISOString();
+      const blob = new Blob([JSON.stringify({ ...current(), exportedAt }, null, 2)], {
+        type: 'application/json',
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `knowledge-base-progress-${exportedAt.slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      localStorage.setItem(EXPORTED_KEY, exportedAt);
+      refresh();
+    } catch {
+      fail('Could not export. Nothing changed.');
+    }
+  }
+
+  for (const button of document.querySelectorAll('[data-export]'))
+    button.addEventListener('click', exportFile);
+  for (const button of document.querySelectorAll('[data-back]'))
+    button.addEventListener('click', () => show('main'));
+  document.querySelector('[data-choose]')!.addEventListener('click', () => file.click());
+
+  file.addEventListener('change', async () => {
+    const chosen = file.files?.[0];
+    if (!chosen) return;
+    incoming = parseProgress(await chosen.text());
+    file.value = ''; // so the same file can be chosen again
+    if (!incoming) return fail('This file is not a progress export. Nothing changed.');
+    fail('');
+    const date = incoming.exportedAt ? new Date(incoming.exportedAt).toLocaleDateString() : null;
+    $('incoming').textContent = `${describe(incoming)}${date ? `, dated ${date}` : ''}.`;
+    $('current').textContent = $('now').textContent;
+    show('confirm');
+  });
+
+  function write(change: () => void) {
+    try {
+      change();
+      fail('');
+    } catch {
+      fail('Not saved. This browser blocks storage or it is full.');
+    }
+    show('main');
+    refresh();
+  }
+
+  $('replace').addEventListener('click', () =>
+    write(() => localStorage.setItem(PROGRESS_KEY, JSON.stringify(incoming))),
+  );
+  $('ask-reset').addEventListener('click', () => {
+    word.value = '';
+    doReset.disabled = true;
+    show('reset');
+  });
+  word.addEventListener('input', () => (doReset.disabled = word.value.trim() !== 'reset'));
+  doReset.addEventListener('click', () => write(() => localStorage.removeItem(PROGRESS_KEY)));
+
+  refresh();
+</script>
