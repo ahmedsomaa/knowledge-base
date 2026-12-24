@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+The first topic
+
+Something to study: structured output, with a project to build on a free local model, and progress saved as you go.
+
 ### Added
 
 - A first topic, structured output: five lessons and a wrap-up project that build a job post reader on a free local model, with answers closed until opened and a source list on every page.
@@ -86,7 +92,8 @@ The repo is rebuilt with Astro to study by topic, career path and project.
 - Docs: goals, progress, resources, design and the lesson contract in `docs/`, plus `AGENTS.md` for agents working in the repo.
 - Copyright footer on every page, MIT `LICENSE`, `.gitignore` and this changelog.
 
-[Unreleased]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ahmedsomaa/knowledge-base/releases/tag/v0.1.0
