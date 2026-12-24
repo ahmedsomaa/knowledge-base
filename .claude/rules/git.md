@@ -30,6 +30,8 @@ Conventional commits ([cheatsheet](https://gist.github.com/qoomon/5dfcdf8eec66a0
 - Title `type(scope): summary`. Types: `fix`, `feat`, `build`, `chore`, `docs`, `test`, `refactor`, `ci`, `localize`, `bump`, `revert`. Scope optional, never an issue id.
 - Say what changed and what was checked, nothing else. No "Not checked" section.
 - Use `.github/pull_request_template.md`.
+- Assign `ahmedsomaa` and add labels when opening it: `gh pr create --draft --assignee ahmedsomaa --label enhancement`.
+- Labels: `enhancement` (new or better feature), `bug` (fix), `documentation`, `lesson` (lesson content), `design` (design docs, looks), `accessibility`, `breaking change` (old pages, links or saved data stop working). Add every one that fits.
 - Open every pull request as a **draft** first. Push step by step. Mark it ready only when the work is done and checks pass.
 
 ## Step comments

@@ -20,7 +20,7 @@ The repo is rebuilt with Astro to study by topic, career path and project.
 - Design docs in `design/`: index, brief, wireframes, design system, high-fidelity screens and `DESIGN.md`, all approved.
 - Lesson, module, project and career path templates, and figures in the lesson skill.
 - Product briefing, wireframing and high-fidelity skills.
-- Project rules in `.claude/rules/`, including commits, draft pull requests and step comments.
+- Project rules in `.claude/rules/`, including commits, draft pull requests, assignee, labels and step comments.
 - A pull request template.
 - Format, test and build checks on pull requests and before every deploy.
 
