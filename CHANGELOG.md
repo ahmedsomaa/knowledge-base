@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Everything except `.github`, `.claude`, `LICENSE`, `README.md` and this changelog, to start over. The site, docs and agent rules remain in git history.
+
 ### Added
 
 - Lessons FND.12 to FND.21 written: the three AI roads are now fully written (FND 21, AGT 45, AIE 43).
