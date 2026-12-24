@@ -92,6 +92,18 @@
     th {
       @apply bg-surface;
     }
+    details {
+      @apply my-3 rounded-md border border-line px-4 py-2;
+    }
+    summary {
+      @apply cursor-pointer text-accent;
+    }
+    figure {
+      @apply my-4;
+    }
+    figcaption {
+      @apply text-[14px] text-muted;
+    }
   }
 
   :focus-visible {

@@ -1,0 +1,42 @@
+---
+title: Structured output
+summary: Make a model return data your code can trust, not text you have to guess at.
+read: 2026-12-24
+youWill:
+  - call a model from TypeScript
+  - get typed JSON that matches a schema
+  - catch wrong, cut-off and failed replies
+  - say what a run costs in tokens and time
+paths: [ai-engineer, forward-deployed-engineer]
+knowFirst: TypeScript basics, a terminal
+minutes: 180
+---
+
+## Why this first
+
+Every later AI skill reads model replies in code: evals score them, retrieval cites them, agents act on them. Text written for people breaks code. Data in a known shape does not.
+
+## The project
+
+A **job post reader**. Give it the text of a job post, get back the job title, the skills and the years asked for. Each lesson adds one piece.
+
+## Before you start
+
+- [Bun](https://bun.com).
+- [Ollama](https://ollama.com/download), running, with the model: `ollama pull qwen3.5:4b`. It runs on your computer: no key, no bill.
+- The [path setup](/knowledge-base/paths/ai-engineer/#before-you-start). Your code goes in `projects/structured-output/`.
+
+What the model did in these lessons was seen on 2026-12-24 with `qwen3.5:4b` and Ollama 0.40.24. A model can answer differently on your run.
+
+## Done when
+
+- Ten real job posts all come back as parsed data, or with a logged reason.
+- You can say why any wrong field is wrong.
+- You know how long one post takes.
+
+## Sources
+
+All opened on 2026-12-24.
+
+- [Ollama: structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- [Ollama JavaScript library](https://github.com/ollama/ollama-js)

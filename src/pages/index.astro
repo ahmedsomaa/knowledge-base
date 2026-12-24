@@ -1,15 +1,84 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const topics = await getCollection('topics');
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const lessonsOf = (id: string) => lessons.filter((l) => l.id.startsWith(`${id}/`));
+// The page is built with the first lesson; the script below moves on past the lessons marked done.
+const topic = topics[0];
+const next = lessonsOf(topic.id)[0];
+const path = (await getCollection('paths')).find((p) => p.data.tag);
 ---
 
 <Base>
-  <h1>Nothing here yet</h1>
-  <p class="my-4">Ask Claude: “teach me …” to start a topic.</p>
-  <a
-    href={`${base}/topics/`}
-    class="bg-accent inline-flex min-h-10 items-center rounded-sm px-4 text-white no-underline"
+  <h1 class="sr-only">Home</h1>
+  <div
+    id="next"
+    class="border-line bg-surface rounded-md border p-4"
+    data-lessons={JSON.stringify(
+      lessonsOf(topic.id).map(({ id, data }) => ({ id, title: data.title })),
+    )}
   >
-    Browse topics
-  </a>
+    <p class="text-muted font-mono text-[13px] uppercase">Next in {topic.data.title}</p>
+    <p class="my-2 font-bold" data-title>
+      {next.data.title}
+    </p>
+    <a
+      href={`${base}/topics/${next.id}/`}
+      class="bg-accent inline-flex min-h-10 items-center rounded-sm px-4 text-white no-underline"
+    >
+      Start
+    </a>
+  </div>
+
+  <h2 class="mt-8 mb-2">Topics</h2>
+  <ul>
+    {topics.map(({ id, data }) => (
+      <li class="border-line flex justify-between gap-4 border-b py-2">
+        <a href={`${base}/topics/${id}/`}>{data.title}</a>
+        <span class="text-muted" data-count={id} data-total={lessonsOf(id).length}>
+          {lessonsOf(id).length} lessons
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  {path && (
+    <>
+      <h2 class="mt-8 mb-2">Career path</h2>
+      <p>
+        <a href={`${base}/paths/${path.id}/`}>{path.data.title}</a>
+      </p>
+    </>
+  )}
+
+  <p class="mt-8">
+    <a href={`${base}/settings/`}>Import progress</a>
+  </p>
 </Base>
+
+<script>
+  import { isDone, loadProgress } from '../lib/progress';
+
+  addEventListener('pageshow', () => {
+    const progress = loadProgress();
+    const card = document.getElementById('next')!;
+    const lessons: { id: string; title: string }[] = JSON.parse(card.dataset.lessons!);
+    const next = lessons.find((l) => !isDone(progress, l.id));
+    const link = card.querySelector('a')!;
+    const last = lessons[lessons.length - 1];
+    card.querySelector('[data-title]')!.textContent = next ? next.title : 'All lessons done';
+    link.textContent = next ? 'Start' : 'Open the wrap-up';
+    link.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/topics/${(next ?? last).id}/`;
+
+    for (const count of document.querySelectorAll<HTMLElement>('[data-count]')) {
+      const done = Object.keys(progress.lessons).filter((id) =>
+        id.startsWith(`${count.dataset.count}/`),
+      ).length;
+      const total = count.dataset.total;
+      count.textContent = done ? `${done} of ${total} done` : `${total} lessons`;
+    }
+  });
+</script>

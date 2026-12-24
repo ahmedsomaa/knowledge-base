@@ -4,10 +4,8 @@ import Base from '../layouts/Base.astro';
 
 export function getStaticPaths() {
   return Object.entries({
-    topics: ['Topics', 'No topics yet.'],
     projects: ['Projects', 'No projects yet.'],
     review: ['Review', 'Nothing to review.'],
-    settings: ['Settings', 'Nothing to set yet.'],
   }).map(([section, [title, text]]) => ({ params: { section }, props: { title, text } }));
 }
 

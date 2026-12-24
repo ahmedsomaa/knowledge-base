@@ -1,0 +1,87 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return lessons.map((lesson) => {
+    const [topic, name] = lesson.id.split('/');
+    const siblings = lessons.filter((l) => l.id.startsWith(`${topic}/`));
+    const i = siblings.indexOf(lesson);
+    return {
+      params: { topic, lesson: name },
+      props: { lesson, previous: siblings[i - 1], next: siblings[i + 1] },
+    };
+  });
+}
+
+const { lesson, previous, next } = Astro.props;
+const { Content } = await render(lesson);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const topic = await getEntry('topics', Astro.params.topic!);
+---
+
+<Base title={lesson.data.title}>
+  <p class="text-muted font-mono text-[13px]">
+    <a href={`${base}/topics/${topic!.id}/`}>{topic!.data.title}</a>
+  </p>
+  <h1>{lesson.data.title}</h1>
+  <p class="text-muted mt-2 font-mono text-[13px]">
+    about {lesson.data.minutes} min · after: {lesson.data.after}
+  </p>
+  <p class="mt-4">
+    <b>You can:</b> {lesson.data.objective}.
+  </p>
+  <p class="text-muted font-mono text-[13px]">{lesson.data.concepts.join(' · ')}</p>
+  <div class="prose">
+    <Content />
+  </div>
+  <p class="mt-10">
+    <button
+      type="button"
+      id="done"
+      data-lesson={lesson.id}
+      class="border-accent text-accent aria-pressed:bg-accent inline-flex min-h-10 cursor-pointer items-center rounded-sm border px-4 aria-pressed:text-white"
+      aria-pressed="false"
+    >
+      Mark lesson done
+    </button>
+    <span id="not-saved" role="status" class="text-missed ml-3"></span>
+  </p>
+  <nav class="border-line mt-10 flex justify-between gap-4 border-t pt-4">
+    <span>
+      {previous && <a href={`${base}/topics/${previous.id}/`}>Previous: {previous.data.title}</a>}
+    </span>
+    <span class="text-right">
+      {next && <a href={`${base}/topics/${next.id}/`}>Next: {next.data.title}</a>}
+    </span>
+  </nav>
+</Base>
+
+<script>
+  import { isDone, loadProgress, PROGRESS_KEY, setDone } from '../../../lib/progress';
+
+  const button = document.getElementById('done') as HTMLButtonElement;
+  const lesson = button.dataset.lesson!;
+
+  function show() {
+    const done = isDone(loadProgress(), lesson);
+    button.setAttribute('aria-pressed', String(done));
+    button.textContent = done ? '✓ Done' : 'Mark lesson done';
+  }
+
+  button.addEventListener('click', () => {
+    const progress = loadProgress();
+    try {
+      localStorage.setItem(
+        PROGRESS_KEY,
+        JSON.stringify(setDone(progress, lesson, !isDone(progress, lesson))),
+      );
+      show();
+    } catch {
+      document.getElementById('not-saved')!.textContent =
+        'Not saved. This browser blocks storage or it is full.';
+    }
+  });
+  addEventListener('pageshow', show); // also after the back button
+</script>

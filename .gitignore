@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Text copied from other people stays local.
+projects/*/posts/
+projects/*/results.json

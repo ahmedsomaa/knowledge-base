@@ -1,0 +1,9 @@
+{
+  "name": "job-reader",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ollama": "^0.6.4",
+    "zod": "^4.6.7"
+  }
+}

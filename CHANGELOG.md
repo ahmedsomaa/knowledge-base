@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A first topic, structured output: five lessons and a wrap-up project that build a job post reader on a free local model, with answers closed until opened and a source list on every page.
+- A Settings page to export, import and reset the progress saved in this browser.
+- Career path pages link the topics that teach their skills.
+- A setup section on the AI Engineer path.
+- A button to mark a lesson done, saved in the browser. The home and topic pages show what is done.
+- A `projects/` folder, one per topic, whose checklist the topic page shows.
+
+### Changed
+
+- The Topics page lists the topics.
+- The home page shows the next lesson, the topics and the recommended career path.
+
 ## [0.3.0] - 2026-12-24
 
 Career paths and a logo
