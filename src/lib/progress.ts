@@ -36,3 +36,21 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 export const describe = (progress: Progress) =>
   `${count(Object.keys(progress.lessons).length, 'lesson')}, ${count(Object.keys(progress.answers).length, 'answer')}`;
+
+/** The stored progress, or an empty one when nothing is saved or storage is blocked. */
+export function loadProgress(): Progress {
+  try {
+    return parseProgress(localStorage.getItem(PROGRESS_KEY) ?? '') ?? emptyProgress();
+  } catch {
+    return emptyProgress();
+  }
+}
+
+export const isDone = (progress: Progress, lesson: string) => lesson in progress.lessons;
+
+export function setDone(progress: Progress, lesson: string, done: boolean): Progress {
+  const lessons = { ...progress.lessons };
+  if (done) lessons[lesson] = { done: new Date().toISOString() };
+  else delete lessons[lesson];
+  return { ...progress, lessons };
+}

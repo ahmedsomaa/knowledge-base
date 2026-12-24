@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { describe, emptyProgress, parseProgress } from './progress';
+import { describe, emptyProgress, isDone, parseProgress, setDone } from './progress';
 
 test('an export reads back', () => {
   const progress = { ...emptyProgress(), lessons: { 'a/b': {} } };
@@ -12,4 +12,10 @@ test('other files are refused', () => {
     expect(parseProgress(text)).toBeNull();
   }
   expect(parseProgress(JSON.stringify({ ...emptyProgress(), lessons: [] }))).toBeNull();
+});
+
+test('a lesson can be marked done and undone', () => {
+  const done = setDone(emptyProgress(), 'a/b', true);
+  expect(isDone(done, 'a/b')).toBe(true);
+  expect(isDone(setDone(done, 'a/b', false), 'a/b')).toBe(false);
 });

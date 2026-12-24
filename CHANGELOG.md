@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Settings page to export, import and reset the progress saved in this browser.
 - Career path pages link the topics that teach their skills.
 - A setup section on the AI Engineer path.
+- A button to mark a lesson done, saved in the browser. The home and topic pages show what is done.
 - A `projects/` folder, one per topic, whose checklist the topic page shows.
 
 ### Changed

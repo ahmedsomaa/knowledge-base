@@ -41,7 +41,7 @@ const lessons = (await getCollection('lessons', ({ id }) => id.startsWith(`${top
     <h2>Lessons</h2>
     <ol class="list-decimal pl-5">
       {lessons.map(({ id, data }) => (
-        <li>
+        <li data-lesson={id}>
           <a href={`${base}/topics/${id}/`}>{data.title}</a>{' '}
           <span class="text-muted">· {data.minutes} min</span>
         </li>
@@ -66,3 +66,20 @@ const lessons = (await getCollection('lessons', ({ id }) => id.startsWith(`${top
     <Content />
   </div>
 </Base>
+
+<script>
+  import { isDone, loadProgress } from '../../../lib/progress';
+
+  addEventListener('pageshow', () => {
+    const progress = loadProgress();
+    for (const item of document.querySelectorAll<HTMLElement>('li[data-lesson]')) {
+      item.querySelector('[data-mark]')?.remove();
+      if (!isDone(progress, item.dataset.lesson!)) continue;
+      const mark = document.createElement('span');
+      mark.dataset.mark = '';
+      mark.className = 'text-understood';
+      mark.textContent = ' ✓ done';
+      item.append(mark);
+    }
+  });
+</script>
