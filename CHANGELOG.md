@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `README.md` rewritten: the repo is now a learning knowledge base.
+
 ### Removed
 
 - Everything except `.github`, `.claude`, `LICENSE`, `README.md` and this changelog, to start over. The site, docs and agent rules remain in git history.
