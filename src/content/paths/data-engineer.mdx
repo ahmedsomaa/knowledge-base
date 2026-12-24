@@ -1,0 +1,94 @@
+---
+title: Data Engineer
+summary: Builds the pipelines and datasets that other people trust.
+read: 2026-12-24
+fit: 55
+verdict: Backup
+---
+
+## What it is
+
+A software engineer who moves data from where it is created to where it is used, and keeps it correct, fresh and easy to query.
+
+| Role                      | Main job                                                    |
+| ------------------------- | ----------------------------------------------------------- |
+| Data Engineer             | Build pipelines, models of data and the platform under them |
+| Data Analyst or Scientist | Ask questions of that data                                  |
+| Backend Engineer          | Build the services that create much of it                   |
+
+## History
+
+Maxime Beauchemin wrote in January 2017, in [The Rise of the Data Engineer](https://www.freecodecamp.org/news/the-rise-of-the-data-engineer-91be18f1e603/), that he joined Facebook in 2011 as a business intelligence engineer and was a data engineer by 2013. He describes it as business intelligence and data warehousing with more software engineering, plus large distributed systems. It moved away from drag-and-drop tools towards pipelines written as code.
+
+## Responsibilities
+
+- Build and run pipelines that bring data into a warehouse.
+- Model core datasets that teams treat as the single source of truth.
+- Test and monitor data quality and freshness.
+- Turn a vague question from a team into a clear table.
+- Keep data secure and within the rules.
+
+One concrete task, from the Discord post: take a metric a squad needs, build the table with tests and documentation, and keep it correct.
+
+## Job descriptions
+
+Read on 2026-12-24. Posts close, so a link may stop working.
+
+| Company    | Title                                                                                          | What it asks for                                                                     |
+| ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Discord    | [Data Engineer](https://job-boards.greenhouse.io/discord/jobs/8942144002)                      | 2+ years; strong SQL; Python; BigQuery and dbt; data modeling                        |
+| OpenAI     | [Data Engineer](https://jobs.ashbyhq.com/openai/fc5bbc77-a30c-4e7a-9acc-8a2e748545b4)          | 3+ years; Spark; Airflow, Dagster or Prefect; Python, Scala or Java                  |
+| Notion     | [Data Engineer, Product](https://jobs.ashbyhq.com/notion/73a71747-28d3-4dda-a718-77336056e687) | 5+ years; expert SQL; cloud warehouses; dimensional modeling; AI tools for data work |
+| Cloudflare | [Data Engineer](https://boards.greenhouse.io/cloudflare/jobs/8055118?gh_jid=8055118)           | 5+ years; Go and Scala services; ClickHouse; data for LLM features                   |
+
+**In common:** SQL, one general language, data modeling, and care for data quality.
+
+**Where they differ:** from analytics work close to the business (Discord, Notion) to platform work close to backend engineering (OpenAI, Cloudflare). Two posts also mention AI: building data for it, or using it to work faster.
+
+## Tools
+
+| Tool or skill area                                    | What it is for               | Seen in                     |
+| ----------------------------------------------------- | ---------------------------- | --------------------------- |
+| SQL                                                   | Querying and modeling        | Discord, Notion             |
+| Python, Scala, Java, Go                               | Pipelines and services       | all four                    |
+| Warehouses: BigQuery, Snowflake, Redshift, ClickHouse | Storing data for analysis    | Discord, Notion, Cloudflare |
+| dbt                                                   | Transforming data with tests | Discord                     |
+| Airflow, Dagster, Prefect                             | Scheduling pipelines         | OpenAI                      |
+| Spark, Flink                                          | Processing at large scale    | OpenAI                      |
+
+The "Seen in" column covers only the parts of the posts read, not a count across the market. No topic on this site teaches these yet.
+
+## Skills
+
+**Map** means the name is on the roadmap.sh roadmap. **Guide** means the Outcome School roadmap. A number like 2/4 is how many of the 4 job posts above name it. **Suggested** means neither does: it is our pick. No lessons exist yet.
+
+| Area                     | Learn                                                                    | From                        |
+| ------------------------ | ------------------------------------------------------------------------ | --------------------------- |
+| Languages                | SQL, Python                                                              | SQL 3/4, Python 4/4         |
+| Languages                | Scala, Java, Go                                                          | Scala 3/4, Java 2/4, Go 1/4 |
+| Basics                   | Git, Linux, networking                                                   | Map                         |
+| Databases                | PostgreSQL, MySQL, MongoDB, Redis, Cassandra                             | Map                         |
+| Warehouses and lakes     | BigQuery, Snowflake, Redshift, Databricks Delta Lake                     | Map                         |
+| Warehouses and lakes     | ClickHouse                                                               | 1/4                         |
+| Pipelines                | Airflow, dbt                                                             | Map; 2/4 each               |
+| Processing and messaging | Spark, Kafka, RabbitMQ                                                   | Map; Spark 2/4              |
+| Cloud                    | AWS, GCP, Azure                                                          | Map                         |
+| Running it               | Docker, Kubernetes, GitHub Actions, Terraform                            | Map                         |
+| Monitoring               | Prometheus, Datadog, Sentry                                              | Map                         |
+| Dashboards               | Looker, Tableau, Power BI                                                | Map                         |
+| System design            | Distributed systems basics, horizontal and vertical scaling, CAP theorem | Map                         |
+
+## Is it for you
+
+- What draws you to it: clean data, or large systems? <span class="answer">Guess: Large systems.</span>
+- Which responsibility would you least enjoy: chasing a wrong number, running pipelines at night, or agreeing what a metric means? <span class="answer">Guess: Chasing a wrong number.</span>
+
+**Verdict: {frontmatter.fit}% fit. {frontmatter.verdict}.** The most new ground of the four. Pick it if you want large systems more than user-facing work. The score is our estimate, not a measurement.
+
+## Resources
+
+All opened on 2026-12-24.
+
+- [Data Engineer roadmap, roadmap.sh](https://roadmap.sh/data-engineer)
+- [The Rise of the Data Engineer, Maxime Beauchemin](https://www.freecodecamp.org/news/the-rise-of-the-data-engineer-91be18f1e603/)
+- The job posts linked above

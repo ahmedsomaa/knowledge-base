@@ -1,0 +1,94 @@
+---
+title: AI Engineer
+summary: Builds products and tools on top of models that already exist.
+read: 2026-12-24
+fit: 85
+verdict: Start here
+tag: Recommended
+---
+
+## What it is
+
+A software engineer who builds with AI models, mostly through APIs and open models, and ships the result to users. Training new models is usually someone else's job.
+
+| Role                                                       | Main job                                              |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| AI Engineer                                                | Build products and tools with existing models         |
+| ML Engineer                                                | Train, tune and serve models                          |
+| [Forward Deployed Engineer](../forward-deployed-engineer/) | Make an AI product work inside one customer's systems |
+
+## History
+
+In June 2023 the essay [The Rise of the AI Engineer](https://www.latent.space/p/ai-engineer) argued that software engineering would grow a new branch for applying AI, as it did for site reliability, DevOps and data. Its reason: foundation models behind an API made work that once needed a research team something one engineer could try quickly. The author predicted more AI Engineer jobs than ML Engineer jobs within five years. That is a forecast, not a fact.
+
+## Responsibilities
+
+- Find where AI helps, and say when it does not.
+- Build agents, retrieval (RAG) and automated workflows.
+- Turn a prototype into something reliable in production.
+- Measure whether it helped.
+
+One concrete task, from the Stripe post: find where solutions architects lose time, then build and ship an internal agent that gives it back.
+
+## Job descriptions
+
+Read on 2026-12-24. Posts close, so a link may stop working.
+
+| Company | Title                                                                                                 | What it asks for                                                                                       |
+| ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Stripe  | [AI Engineer](https://stripe.com/jobs/search?gh_jid=8144196)                                          | Internal tools and agents for solutions architects; 4+ years of production engineering; strong backend |
+| Ramp    | [Applied AI Engineer](https://jobs.ashbyhq.com/ramp/d204e136-2749-42de-82b4-88a0dd352090)             | Full-stack AI projects: agents, RAG, inference and fine-tuning infrastructure                          |
+| GitLab  | [Senior Applied AI Engineer, Enterprise AI](https://job-boards.greenhouse.io/gitlab/jobs/8556658002)  | Diagnose the business problem first, prototype in days, measure the value                              |
+| OpenAI  | [Applied AI Engineer, Startups](https://jobs.ashbyhq.com/openai/71e7252f-abb1-4b74-8e69-318413042357) | Technical partner to startup customers; 5+ years as a software or ML engineer                          |
+| Figma   | [AI Engineer](https://boards.greenhouse.io/figma/jobs/6283943004?gh_jid=6283943004)                   | AI adoption in finance systems; SQL, Python, data architecture                                         |
+
+**In common:** solid software engineering comes first, and most posts want production systems, not experiments.
+
+**Where they differ:** the same title means internal tools (Stripe, GitLab), product infrastructure (Ramp), customer advising (OpenAI) or finance systems (Figma). Read the post, not the title.
+
+## Tools
+
+| Tool or skill area               | What it is for               | Seen in               |
+| -------------------------------- | ---------------------------- | --------------------- |
+| Python, JavaScript or TypeScript | Writing the product          | Stripe, GitLab, Figma |
+| LLM APIs, agents, workflow tools | The AI part                  | Stripe, Ramp, GitLab  |
+| Backend and cloud                | Running it in production     | Stripe, Ramp          |
+| RAG, vector databases            | Answering from your own data | Ramp; both roadmaps   |
+| Evaluations and observability    | Knowing it works             | both roadmaps         |
+
+The "Seen in" column covers only the parts of the posts read, not a count across the market. No topic on this site teaches these yet.
+
+## Skills
+
+**Map** means the name is on the roadmap.sh roadmap. **Guide** means the Outcome School roadmap. A number like 2/5 is how many of the 5 job posts above name it. **Suggested** means neither does: it is our pick. No lessons exist yet.
+
+| Area              | Learn                                                                | From                                |
+| ----------------- | -------------------------------------------------------------------- | ----------------------------------- |
+| Languages         | Python, TypeScript, SQL                                              | Python 4/5, TypeScript 1/5, SQL 1/5 |
+| Web and backend   | Node.js, Next.js                                                     | 1/5 each                            |
+| Web and backend   | React, NestJS, PostgreSQL                                            | Suggested                           |
+| Models            | OpenAI API, Claude API, Gemini API, Hugging Face, Ollama, OpenRouter | Map                                 |
+| Agent frameworks  | LangChain, LlamaIndex, Claude Agent SDK, OpenAI Agents SDK, MCP      | Map                                 |
+| Agent frameworks  | LangGraph                                                            | Guide                               |
+| Vector search     | Chroma, Pinecone, Qdrant, Weaviate, FAISS                            | Map                                 |
+| Evals and tracing | LangSmith, Langfuse, RAGAS, DeepEval                                 | Map                                 |
+| Serving models    | vLLM                                                                 | Guide                               |
+| Cloud             | AWS or GCP                                                           | 1/5 each                            |
+| Running it        | Docker, Kubernetes                                                   | Suggested                           |
+| System design     | AI system design, deployment and infrastructure                      | Guide                               |
+
+## Is it for you
+
+- What draws you to it: building things people use, or how models work inside? <span class="answer">Guess: Building things people use.</span>
+- Which responsibility would you least enjoy: finding the problem, building, or measuring? <span class="answer">Guess: Routine building around the model.</span>
+
+**Verdict: {frontmatter.fit}% fit. {frontmatter.verdict}.** It builds on programming and model APIs you can already use, and leads on to Forward Deployed. The score is our estimate, not a measurement.
+
+## Resources
+
+All opened on 2026-12-24.
+
+- [AI Engineer roadmap, Outcome School](https://github.com/amitshekhariitbhu/ai-engineer-roadmap)
+- [AI Engineer roadmap, roadmap.sh](https://roadmap.sh/ai-engineer)
+- [The Rise of the AI Engineer, Latent Space](https://www.latent.space/p/ai-engineer)
+- The job posts linked above
