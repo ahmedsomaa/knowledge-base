@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+Career paths and a logo
+
+Four career paths to compare, and a mark for the site: a sprout growing from a book.
+
 ### Added
 
 - Career path overviews for AI Engineer, Data Engineer, Forward Deployed Engineer and Product Designer, each with job posts, named skills, a fit score, a verdict and its sources.
@@ -66,6 +72,7 @@ The repo is rebuilt with Astro to study by topic, career path and project.
 - Docs: goals, progress, resources, design and the lesson contract in `docs/`, plus `AGENTS.md` for agents working in the repo.
 - Copyright footer on every page, MIT `LICENSE`, `.gitignore` and this changelog.
 
-[Unreleased]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ahmedsomaa/knowledge-base/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ahmedsomaa/knowledge-base/releases/tag/v0.1.0
