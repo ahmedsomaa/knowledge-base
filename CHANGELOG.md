@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The range exercise in the third structured output lesson shows field descriptions that work, and wording that lost the minimum.
+- Lessons 1 to 3 are ticked in the job post reader checklist.
+- The job post reader runs from `src/` with `bun run read`, and reads posts from `src/samples/`.
+
+### Fixed
+
+- Type errors on `Bun` in the job post reader project.
 
 ## [0.4.1] - 2026-12-24
 
