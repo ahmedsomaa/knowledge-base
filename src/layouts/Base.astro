@@ -91,3 +91,32 @@ const nav =
     </footer>
   </body>
 </html>
+
+<script>
+  // A header with the language and a Copy button on every code block.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('main pre')) {
+    const header = document.createElement('div');
+    header.className = 'code-header';
+    header.innerHTML =
+      '<span></span><button type="button">Copy</button><span role="status" class="sr-only"></span>';
+    const [label, button, status] = header.children;
+    const language = pre.dataset.language;
+    label.textContent = !language || language === 'plaintext' ? 'text' : language;
+    let reset = 0;
+    button.addEventListener('click', async () => {
+      let result = 'Copied';
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+      } catch {
+        result = 'Copy failed';
+      }
+      button.textContent = status.textContent = result;
+      clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        button.textContent = 'Copy';
+        status.textContent = '';
+      }, 2000);
+    });
+    pre.before(header);
+  }
+</script>

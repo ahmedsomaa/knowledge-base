@@ -66,6 +66,15 @@
   pre {
     @apply overflow-x-auto rounded-md border border-line px-4 py-3;
   }
+  .code-header {
+    @apply mt-4 flex items-center justify-between gap-4 rounded-t-md border border-b-0 border-line bg-surface px-4 py-1 font-mono text-[13px] text-muted;
+    button {
+      @apply min-h-10 cursor-pointer rounded-sm border border-accent bg-white px-3 text-accent;
+    }
+    & + pre {
+      @apply mb-4 rounded-t-none;
+    }
+  }
   .prose {
     h2 {
       @apply mt-10 mb-3 border-t border-line pt-8;
