@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A Copy button on every code block, with the language name beside it.
 
+### Changed
+
+- The range exercise in the third structured output lesson shows field descriptions that work, and wording that lost the minimum.
+
 ## [0.4.1] - 2026-12-24
 
 Version in the footer
